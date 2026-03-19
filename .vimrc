@@ -75,12 +75,17 @@ autocmd BufWritePre * call StripTrailingWhitespace()
 set laststatus=2           " Always show statusline
 set statusline=%f\ %y\ %r\ %m\ %=\ %l/%L\ (%p%%)\ %c
 
-" --- Plugins (vim-plug) ---
-call plug#begin('~/.vim/plugged')
-Plug 'tpope/vim-sensible'   " Sensible defaults
-Plug 'tpope/vim-surround'  " Easily surround text
-Plug 'fatih/vim-go'        " Go support
-call plug#end()
+" --- Plugins (Native Vim 8+) ---
+" Plugins are located in ~/.vim/pack/plugins/start/
+" This is the zero-dependency way to load plugins.
+if version >= 800
+    packloadall
+endif
+
+" --- Plugin-specific Settings ---
+" vim-go: Don't check for binaries on startup (avoids network/errors)
+let g:go_disable_autoinstall = 1
+
 
 " --- Colors ---
 hi ColorColumn ctermbg=black
